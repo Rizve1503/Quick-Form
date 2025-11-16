@@ -1,0 +1,32 @@
+@model DynamicFormBuilder.Web.Models.ViewModels.FormPreviewViewModel
+@using System.Linq
+@{
+    ViewData["Title"] = $"Preview: {Model.Form.Title}";
+}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="page-title mb-1">@Model.Form.Title</h1>
+        <p class="text-muted mb-0">Created on @Model.Form.CreatedOn.ToString("u")</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Manage" asp-controller="Forms">Back to Grid</a>
+</div>
+
+<div class="alert alert-info" role="alert">
+    Fields marked with <span class="text-danger fw-bold">*</span> are required. Selected options are pre-populated.
+</div>
+
+@foreach (var field in Model.Form.Fields.OrderBy(f => f.DisplayOrder))
+{
+    var componentModel = new DropdownFieldViewModel
+    {
+        FieldClientId = $"preview-{field.Id}",
+        Label = field.Label,
+        IsRequired = field.IsRequired,
+        SelectedOptionId = field.SelectedOptionId,
+        Options = Model.Options,
+        ReadOnly = true,
+        PlaceholderLabel = field.Label
+    };
+
+    @await Component.InvokeAsync("DropdownField", componentModel)
+}

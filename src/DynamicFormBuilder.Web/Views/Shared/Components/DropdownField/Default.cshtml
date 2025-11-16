@@ -1,0 +1,53 @@
+@model DynamicFormBuilder.Web.Models.ViewModels.DropdownFieldViewModel
+@using System.Linq;
+@{
+    var options = Model.Options?.ToList() ?? new List<DynamicFormBuilder.Web.Models.Domain.DropdownOption>();
+    var requiredIndicator = Model.IsRequired ? "*" : string.Empty;
+}
+<div class="dropdown-field card mb-3" data-field-id="@Model.FieldClientId">
+    <div class="card-body">
+        <div class="d-flex gap-2 align-items-center mb-3">
+            <input type="text"
+                    name="field-label-@Model.FieldClientId"
+                    class="form-control field-label"
+                    placeholder="@Model.PlaceholderLabel"
+                    value="@Model.Label"
+                    @(Model.ReadOnly ? "readonly" : null) />
+            @if (!Model.ReadOnly)
+            {
+                <button type="button" class="btn btn-outline-danger btn-sm remove-field" title="Remove field">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            }
+        </div>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Required?</label>
+                <div class="form-check form-switch">
+                    <input class="form-check-input field-required"
+                           type="checkbox"
+                           name="field-required-@Model.FieldClientId"
+                           role="switch"
+                           @(Model.IsRequired ? "checked" : null)
+                           @(Model.ReadOnly ? "disabled" : null) />
+                    <label class="form-check-label">Mark as required</label>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <label class="form-label">
+                    Dropdown Options <span class="text-danger">@requiredIndicator</span>
+                </label>
+                <select name="field-option-@Model.FieldClientId"
+                        class="form-select field-option"
+                        @(Model.ReadOnly ? "disabled" : null)>
+                    <option value="">Select an option</option>
+                    @foreach (var option in options)
+                    {
+                        var selected = option.Id == Model.SelectedOptionId ? "selected" : null;
+                        <option value="@option.Id" selected="@selected">@option.Label</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+</div>

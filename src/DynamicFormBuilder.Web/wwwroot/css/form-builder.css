@@ -1,0 +1,19 @@
+#formBuilder .dropdown-field + .dropdown-field {
+    margin-top: 1rem;
+}
+
+#formBuilder .dropdown-field.border-danger {
+    border-color: #dc3545 !important;
+}
+
+#formBuilder .dropdown-field label .text-danger {
+    font-weight: 600;
+}
+
+#alertContainer .alert {
+    margin-bottom: 1rem;
+}
+
+.btn-outline-primary {
+    min-width: 150px;
+}

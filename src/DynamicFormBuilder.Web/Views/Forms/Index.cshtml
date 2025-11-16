@@ -1,0 +1,50 @@
+@model DynamicFormBuilder.Web.Models.ViewModels.FormBuilderPageViewModel
+@{
+    ViewData["Title"] = "Dynamic Form Builder";
+}
+<div class="page-header d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="page-title">Dynamic Form Builder</h1>
+        <p class="text-muted mb-0">Add dropdown fields, mark required ones, and submit the form using AJAX.</p>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Manage" asp-controller="Forms">Go to Form Grid</a>
+</div>
+
+<div id="alertContainer">
+    <div class="alert alert-success d-none" id="successAlert">Form saved successfully. Redirecting to preview...</div>
+    <div class="alert alert-danger d-none" id="errorAlert"></div>
+</div>
+
+<form id="formBuilder" novalidate>
+    <div class="mb-4">
+        <label class="form-label" for="formTitle">Form Title <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="formTitle" name="title" placeholder="e.g., Employee Onboarding" required />
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">Dropdown Fields</h5>
+        <button type="button" class="btn btn-outline-primary" id="addFieldBtn">
+            <i class="bi bi-plus"></i> Add More
+        </button>
+    </div>
+
+    <div id="fieldsContainer">
+        @await Component.InvokeAsync("DropdownField", Model.InitialField)
+    </div>
+
+    <div class="d-flex gap-3 mt-4">
+        <button type="submit" class="btn btn-success">Submit Form</button>
+        <button type="reset" class="btn btn-link text-decoration-none" id="resetFormBtn">Reset</button>
+    </div>
+</form>
+
+@section Styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/form-builder.css" />
+}
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/additional-methods.min.js"></script>
+    <script src="~/js/form-builder.js"></script>
+}

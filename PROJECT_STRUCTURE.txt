@@ -1,0 +1,67 @@
+# Dynamic Form Builder - Clean Project Structure
+
+## Essential Directories
+
+/database/
+  - DynamicFormBuilder.sql          (Database schema, stored procedures, seed data)
+
+/src/
+  - DynamicFormBuilder.Web/         (Main ASP.NET Core MVC application)
+    - Controllers/                  (MVC and API controllers)
+    - Services/                     (Business logic with ADO.NET)
+    - Models/                       (Domain models and ViewModels)
+    - Views/                        (Razor views)
+    - ViewComponents/               (Reusable UI components)
+    - wwwroot/                      (Static files: CSS, JS, images)
+    - appsettings.json              (Configuration)
+    - Program.cs                    (Application entry point)
+
+/tests/
+  - DynamicFormBuilder.Tests/       (xUnit integration tests)
+
+## Essential Files
+
+- DynamicFormBuilder.sln            (Visual Studio solution file)
+- README.md                          (Project documentation)
+- Dynamic Form Builder-Rev-2.pdf    (Requirements document)
+
+## Removed Unnecessary Items
+
+✓ archive/ (old solution files)
+✓ CleanArchTemplate/ (architecture template - not needed for running)
+✓ deliverables/ (ZIP packages and PDFs)
+✓ dev-scripts/ (automation scripts)
+✓ tools/ (Playwright automation)
+✓ pic/ (images)
+✓ AutomationExecutionReport.txt
+✓ FullComplianceReport.txt
+✓ SessionSummary.txt
+✓ requirements.txt
+
+## How to Run This Project
+
+1. Setup Database:
+   sqlcmd -S "(localdb)\MSSQLLocalDB" -i "database\DynamicFormBuilder.sql"
+
+2. Build:
+   dotnet build DynamicFormBuilder.sln
+
+3. Run Tests:
+   cd tests\DynamicFormBuilder.Tests
+   dotnet test
+
+4. Run Application:
+   cd src\DynamicFormBuilder.Web
+   dotnet run --urls "https://localhost:5001;http://localhost:5000"
+
+5. Open Browser:
+   https://localhost:5001
+
+## What's Left
+
+Only the essential files needed to:
+- Build the project
+- Run the application
+- Execute tests
+- Setup the database
+- Understand requirements (PDF)
